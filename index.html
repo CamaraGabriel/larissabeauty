@@ -127,20 +127,29 @@ header{position:fixed;top:14px;left:0;right:0;z-index:60;padding:0 var(--pad)}
 /* botão principal, à frente da foto */
 .forte{position:relative;
   display:inline-flex;align-items:center;gap:14px;padding:14px 16px 14px 18px;border-radius:99px;
-  background:var(--ink);color:var(--bg);box-shadow:0 18px 44px rgba(31,26,24,.4);
+  color:var(--ink);border:0;
+  background:linear-gradient(135deg,rgba(255,250,246,.84),rgba(255,250,246,.66));
+  backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+  box-shadow:0 16px 40px rgba(59,47,42,.18);
   transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;isolation:isolate}
+/* traço em degradé dourado */
+.forte::after{content:"";position:absolute;inset:0;border-radius:99px;padding:1.5px;pointer-events:none;
+  background:linear-gradient(118deg,var(--gold2) 0%,var(--gold) 32%,#f2e7c4 56%,var(--gold) 80%,var(--gold2) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
 .forte::before{content:"";position:absolute;inset:0;border-radius:99px;z-index:-1;
-  background:rgba(217,182,89,.5);animation:pulsar 3s cubic-bezier(.22,1,.36,1) infinite}
-.forte:hover{transform:scale(1.045);box-shadow:0 22px 52px rgba(31,26,24,.5)}
-.forte .ic{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--dk);
-  display:grid;place-items:center;flex:none}
+  background:rgba(185,141,46,.4);animation:pulsar 3s cubic-bezier(.22,1,.36,1) infinite}
+.forte:hover{transform:scale(1.045);box-shadow:0 22px 50px rgba(59,47,42,.26)}
+.forte .ic{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--dk);
+  background:linear-gradient(140deg,var(--gold2),var(--gold))}
 .forte .ic svg{width:20px;height:20px}
 .forte .tt{display:flex;flex-direction:column;line-height:1.2;padding-right:4px}
-.forte .tt b{font:500 15.5px var(--ft);color:var(--bg);white-space:nowrap}
-.forte .tt i{font-family:var(--ft);font-style:normal;font-size:11.5px;color:rgba(246,236,230,.68);white-space:nowrap;margin-top:2px}
-.forte .se{width:30px;height:30px;border-radius:50%;border:1px solid rgba(246,236,230,.4);
+.forte .tt b{font:600 15.5px var(--ft);color:var(--ink);white-space:nowrap}
+.forte .tt i{font-family:var(--ft);font-style:normal;font-size:11.5px;color:rgba(59,47,42,.68);white-space:nowrap;margin-top:2px}
+.forte .se{width:30px;height:30px;border-radius:50%;border:1px solid rgba(185,141,46,.5);color:var(--gold);
   display:grid;place-items:center;font-size:13px;flex:none;transition:.3s}
-.forte:hover .se{background:var(--gold);border-color:var(--gold);color:var(--dk)}
+.forte:hover .se{background:var(--gold);border-color:var(--gold);color:#fffaf6}
 @media (prefers-reduced-motion:reduce){.forte::before{animation:none;opacity:0}}
 
 /* ============ LETREIRO ============ */
@@ -322,8 +331,6 @@ header{position:fixed;top:14px;left:0;right:0;z-index:60;padding:0 var(--pad)}
   background:rgba(255,250,246,.42);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
   border:1px solid rgba(255,250,246,.75);box-shadow:0 10px 30px rgba(59,47,42,.1);transition:.4s}
 .loc:hover{background:rgba(255,250,246,.58);transform:scale(1.012);box-shadow:0 16px 38px rgba(59,47,42,.14)}
-.loc::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
-  border:1px solid rgba(185,141,46,.22)}
 .loc{display:grid;grid-template-columns:1fr minmax(150px,210px);gap:clamp(16px,2vw,26px);align-items:stretch}
 .loc .dados{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .loc h3{font-size:clamp(26px,3vw,34px);margin:4px 0 6px}
@@ -398,12 +405,19 @@ footer .w{position:relative;z-index:2}
 .fmi{width:46px;height:46px;border-radius:50%;border:1px solid var(--le);display:grid;place-items:center;
   background:rgba(243,233,225,.05);color:var(--dkink)}
 .fmi svg{width:20px;height:20px}
-.fmnum{font-family:var(--fd);font-size:20px;color:var(--dkink);width:100%;text-align:center;margin-top:2px}
+.fmnum{font:500 17px/1.2 var(--ft);letter-spacing:.4px;color:var(--dkink);width:100%;text-align:center;margin-top:2px}
+.fmloc{display:none;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px;
+  padding-top:16px;border-top:1px solid var(--le)}
+.fmloc h5{font-family:var(--fd);font-size:16px;font-weight:500;color:var(--dkink);margin-bottom:6px}
+.fmloc a{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dkmute);margin-bottom:5px}
+.fmloc svg{width:13px;height:13px;flex:none;color:var(--gold2)}
 
 /* ============ ECRÃS PEQUENOS ============ */
 @media (max-width:1180px){
   .menu{display:none}
   .burger{display:grid}
+  .nav>.navdir>.lang{display:none}
+  .menu .lang{display:flex;align-self:flex-start;margin-top:10px}
   .steps,.rl{grid-template-columns:repeat(2,1fr)}
   .resumo,.selos{grid-template-columns:repeat(2,1fr)}
   .resumo>div:nth-child(3)::before,.selos>div:nth-child(3)::before{display:none}
@@ -442,9 +456,10 @@ footer .w{position:relative;z-index:2}
   .forte .tt i{white-space:normal}
 
   .degrau::before{display:none}
-  .marqw{margin:0;padding:12px 0}
+  .marqw{margin:0;padding:18px 0 16px;background:var(--bg)}
   .marq{padding:9px 0}
-  .marq span{font-size:17px}
+  .marq span{font-size:16px}
+  .hero .w{padding-bottom:6px}
 
   .carr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
     margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 10px}
@@ -484,7 +499,7 @@ footer .w{position:relative;z-index:2}
   .grid2{grid-template-columns:1fr;gap:0}
   .recorte{order:-1;margin-top:-72px;text-align:center}
   .recorte img{height:348px;margin:0 auto}
-  .seloP{right:2%;top:16%;width:92px}
+  .seloP{right:9%;top:31%;width:86px}
   .tx2{padding:10px 22px 32px}
   .caixa h2{font-size:26px;max-width:none}
   .caixa p{max-width:none}
@@ -508,6 +523,7 @@ footer .w{position:relative;z-index:2}
   footer{padding:22px 0 20px}
   .selos,.frod{display:none}
   .fmob{display:flex}
+  .fmloc{display:grid}
   footer .letra{font-size:120vw;bottom:-18%}
   .ffim{font-size:10.5px;gap:3px;flex-direction:column;align-items:center;text-align:center;
     padding-top:16px;margin-top:14px}
@@ -551,7 +567,7 @@ footer .w{position:relative;z-index:2}
       <div class="lang" role="group" aria-label="Idioma">
         <button class="on" data-lang="pt">PT</button><button data-lang="en">EN</button>
       </div>
-      <a class="btn ouro" href="https://wa.me/351913953582"><span data-pt="Marcar avaliação" data-en="Book a consult">Marcar avaliação</span><span class="o">✆</span></a>
+      <a class="btn ouro" href="https://wa.me/351913953582" target="_blank" rel="noopener"><span data-pt="Marcar avaliação" data-en="Book a consult">Marcar avaliação</span><span class="o">✆</span></a>
       <button class="burger" aria-label="Menu">☰</button>
     </div>
   </nav>
@@ -586,12 +602,11 @@ footer .w{position:relative;z-index:2}
         <div class="th"><img src="img/toalha.jpg" alt="" loading="lazy"><b data-pt="O espaço" data-en="The studio">O espaço</b></div>
       </div>
       <div class="hcta">
-<a class="forte" href="#espacos">
+<a class="forte" href="https://wa.me/351913953582?text=Ol%C3%A1%20Larissa%2C%20queria%20fazer%20uma%20marca%C3%A7%C3%A3o." target="_blank" rel="noopener">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg></span>
-    <span class="tt"><b data-pt="Marcar a minha hora" data-en="Book my time">Marcar a minha hora</b><i data-pt="Avaliação gratuita, sem compromisso" data-en="Free consult, no commitment">Avaliação gratuita, sem compromisso</i></span>
+    <span class="tt"><b data-pt="Fazer marcação" data-en="Book now">Fazer marcação</b><i data-pt="Pelo WhatsApp, avaliação gratuita" data-en="On WhatsApp, free consult">Pelo WhatsApp, avaliação gratuita</i></span>
     <span class="se">→</span>
   </a>
-        <a class="btn ouro" href="#servicos"><span data-pt="Ver serviços" data-en="See services">Ver serviços</span><span class="o">→</span></a>
       </div>
     </div>
   </div>
@@ -646,7 +661,7 @@ footer .w{position:relative;z-index:2}
       </div>
       <div class="dir">
         <p class="lead" data-pt="Nada começa sem conversa. É aí que percebo o que procura, o que o seu corpo aguenta, e qual o caminho mais calmo para lá chegar." data-en="Nothing starts without a conversation. That is where I understand what you want, what your body can take, and the calmest way to get there.">Nada começa sem conversa. É aí que percebo o que procura, o que o seu corpo aguenta, e qual o caminho mais calmo para lá chegar.</p>
-        <a class="btn vidro" href="https://wa.me/351913953582"><span data-pt="Começar pela conversa" data-en="Start with a chat">Começar pela conversa</span><span class="o">✆</span></a>
+        <a class="btn vidro" href="https://wa.me/351913953582" target="_blank" rel="noopener"><span data-pt="Começar pela conversa" data-en="Start with a chat">Começar pela conversa</span><span class="o">✆</span></a>
       </div>
     </div>
     <div class="steps">
@@ -697,7 +712,7 @@ footer .w{position:relative;z-index:2}
         <button class="pb" aria-label="Ampliar"><img src="img/IMG_8732.jpg" alt="Larissa Souza com os troféus" loading="lazy"></button>
         <span class="leg" data-pt="1.º lugar no campeonato internacional" data-en="1st place, international championship">1.º lugar no campeonato internacional</span>
       </div>
-      <a class="btn claro" href="https://wa.me/351913953582"><span data-pt="Falar comigo" data-en="Talk to me">Falar comigo</span><span class="o">✆</span></a>
+      <a class="btn claro" href="https://wa.me/351913953582" target="_blank" rel="noopener"><span data-pt="Falar comigo" data-en="Talk to me">Falar comigo</span><span class="o">✆</span></a>
     </div>
   </div>
 </div></div></section>
@@ -713,7 +728,7 @@ footer .w{position:relative;z-index:2}
       </div>
       <div class="dir">
         <p class="lead" data-pt="Vídeos curtos, sem som, directos do Instagram." data-en="Short videos, no sound, straight from Instagram.">Vídeos curtos, sem som, directos do Instagram.</p>
-        <a class="btn vidro" href="https://www.instagram.com/larissabeauty.pt/"><span data-pt="Seguir no Instagram" data-en="Follow on Instagram">Seguir no Instagram</span><span class="o">→</span></a>
+        <a class="btn vidro" href="https://www.instagram.com/larissabeauty.pt/" target="_blank" rel="noopener"><span data-pt="Seguir no Instagram" data-en="Follow on Instagram">Seguir no Instagram</span><span class="o">→</span></a>
       </div>
     </div>
     <div class="rl">
@@ -761,18 +776,18 @@ footer .w{position:relative;z-index:2}
         <h3>Amadora</h3>
         <p class="end">Rua José da Cunha Bastos 54<br>2650-453 Amadora</p>
         <a class="btn ouro" href="https://sheerme.com/h/larissa-beauty-estetica-spa-amadora-62021" target="_blank" rel="noopener"><span data-pt="Marcar na agenda" data-en="Open calendar">Marcar na agenda</span><span class="o">→</span></a>
-        <a class="ver" href="https://www.google.com/maps/place/LVS+Clinic/@38.7828471,-9.2332189,17z" target="_blank" rel="noopener" data-pt="Ver no mapa" data-en="View on map">Ver no mapa</a>
+        <a class="ver" href="https://www.google.com/maps/place/LVS+Clinic/@38.7828471,-9.2332189,17z/data=!3m1!4b1!4m6!3m5!1s0x2ed53e2a9f8dc5eb:0xb0ebd2f115cd677e!8m2!3d38.7828471!4d-9.2332189!16s%2Fg%2F11y8sql300" target="_blank" rel="noopener" data-pt="Ver no mapa" data-en="View on map">Ver no mapa</a>
       </div>
-      <div class="mapa"><iframe src="https://maps.google.com/maps?q=38.7828471,-9.2332189&z=16&hl=pt-PT&output=embed" title="Mapa Amadora" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapa"><iframe src="https://maps.google.com/maps?q=LVS+Clinic,+Rua+Jos%C3%A9+da+Cunha+Bastos+54,+Amadora&z=17&hl=pt-PT&output=embed" title="Mapa Amadora" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
     <div class="loc">
       <div class="dados">
         <h3>S. Domingos de Rana</h3>
         <p class="end">Rua Sebastião da Gama 293 B<br>2785-008 São Domingos de Rana</p>
         <a class="btn ouro" href="https://sheerme.com/h/larissa-beauty-estetica-spa-sao-domingos-de-rana-62023" target="_blank" rel="noopener"><span data-pt="Marcar na agenda" data-en="Open calendar">Marcar na agenda</span><span class="o">→</span></a>
-        <a class="ver" href="https://www.google.com/maps/place/Larissa+Mota+Touch/@38.717311,-9.3340921,17z" target="_blank" rel="noopener" data-pt="Ver no mapa" data-en="View on map">Ver no mapa</a>
+        <a class="ver" href="https://www.google.com/maps/place/Larissa+Mota+Touch/@38.717311,-9.3340921,17z/data=!3m1!4b1!4m6!3m5!1s0xd1ecf95b1e044ad:0xfd57bc3d2d0fb7ae!8m2!3d38.7173068!4d-9.3315172!16s%2Fg%2F11y0cfrhds" target="_blank" rel="noopener" data-pt="Ver no mapa" data-en="View on map">Ver no mapa</a>
       </div>
-      <div class="mapa"><iframe src="https://maps.google.com/maps?q=38.7173068,-9.3315172&z=16&hl=pt-PT&output=embed" title="Mapa São Domingos de Rana" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapa"><iframe src="https://maps.google.com/maps?q=Larissa+Mota+Touch,+Rua+Sebasti%C3%A3o+da+Gama+293B,+S%C3%A3o+Domingos+de+Rana&z=17&hl=pt-PT&output=embed" title="Mapa São Domingos de Rana" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
   </div>
   <p class="frase" data-pt="Perto o bastante para caber no seu dia." data-en="Close enough to fit into your day.">Perto o bastante para caber no seu dia.</p>
@@ -786,7 +801,7 @@ footer .w{position:relative;z-index:2}
     <div class="tx">
       <h2 data-pt-html='Comece por uma <i class="u">conversa</i>. Sem compromisso.' data-en-html='Start with a <i class="u">conversation</i>. No commitment.'>Comece por uma <i class="u">conversa</i>. Sem compromisso.</h2>
       <p data-pt="Conte-me o que procura e eu digo-lhe qual é o tratamento certo para si, quanto tempo demora e quanto custa, antes de marcar o que quer que seja." data-en="Tell me what you're looking for and I'll tell you which treatment is right for you, how long it takes and what it costs, before you book anything.">Conte-me o que procura e eu digo-lhe qual é o tratamento certo para si, quanto tempo demora e quanto custa, antes de marcar o que quer que seja.</p>
-      <a class="btn claro" href="https://wa.me/351913953582"><span data-pt="Falar no WhatsApp" data-en="Chat on WhatsApp">Falar no WhatsApp</span><span class="o">✆</span></a>
+      <a class="btn claro" href="https://wa.me/351913953582" target="_blank" rel="noopener"><span data-pt="Falar no WhatsApp" data-en="Chat on WhatsApp">Falar no WhatsApp</span><span class="o">✆</span></a>
       <p class="nota" data-pt="✓ Respondo o mais depressa que consigo, entre atendimentos." data-en="✓ I reply as soon as I can, between appointments.">✓ Respondo o mais depressa que consigo, entre atendimentos.</p>
     </div>
     <div class="lado"><img src="img/lari-sorriso-rec.png" alt="Larissa Souza" loading="lazy"></div>
@@ -812,7 +827,7 @@ footer .w{position:relative;z-index:2}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
           <a class="rede" href="https://wa.me/351913953582" target="_blank" rel="noopener" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.6Z"/><path d="M8.9 9.1c.3-.7.6-.7.9-.7h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.5c.3.1.5.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.3.4.4a2 2 0 0 1-1.3 1.6c-.5.2-1.3.3-3.2-.5a9.5 9.5 0 0 1-4.3-4.1c-.6-1.1-.5-2.1-.2-2.9Z" fill="currentColor" stroke="none"/></svg></a>
-          <a class="rede" href="tel:+351913953582" aria-label="Telefone">
+          <a class="rede" href="tel:+351913953582" aria-label="Telefone" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.5 3.8-2 1.3a12 12 0 0 0 5.3 5.3l1.3-2 3.8 1.5v3a1.6 1.6 0 0 1-1.8 1.6A16.5 16.5 0 0 1 5 5.3 1.6 1.6 0 0 1 6.6 3.5Z"/></svg></a>
         </div>
       </div>
@@ -822,26 +837,38 @@ footer .w{position:relative;z-index:2}
         <a href="#servicos" data-sv="Sobrancelhas" data-pt="Sobrancelhas" data-en="Brow Design">Sobrancelhas</a><a href="#instagram" data-pt="Ver em vídeo" data-en="See in video">Ver em vídeo</a></div>
       <div class="fcol espacos"><h4 data-pt="Onde estou" data-en="Where I am">Onde estou</h4>
         <h5>Amadora</h5>
-        <a class="lk" href="https://www.google.com/maps/place/LVS+Clinic/@38.7828471,-9.2332189,17z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Get directions">Como chegar</span></a>
+        <a class="lk" href="https://www.google.com/maps/place/LVS+Clinic/@38.7828471,-9.2332189,17z/data=!3m1!4b1!4m6!3m5!1s0x2ed53e2a9f8dc5eb:0xb0ebd2f115cd677e!8m2!3d38.7828471!4d-9.2332189!16s%2Fg%2F11y8sql300" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Get directions">Como chegar</span></a>
         <a class="lk" href="https://sheerme.com/h/larissa-beauty-estetica-spa-amadora-62021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg><span data-pt="Marcar hora" data-en="Book a time">Marcar hora</span></a>
         <h5>S. Domingos de Rana</h5>
-        <a class="lk" href="https://www.google.com/maps/place/Larissa+Mota+Touch/@38.717311,-9.3340921,17z" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Get directions">Como chegar</span></a>
+        <a class="lk" href="https://www.google.com/maps/place/Larissa+Mota+Touch/@38.717311,-9.3340921,17z/data=!3m1!4b1!4m6!3m5!1s0xd1ecf95b1e044ad:0xfd57bc3d2d0fb7ae!8m2!3d38.7173068!4d-9.3315172!16s%2Fg%2F11y0cfrhds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Get directions">Como chegar</span></a>
         <a class="lk" href="https://sheerme.com/h/larissa-beauty-estetica-spa-sao-domingos-de-rana-62023" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg><span data-pt="Marcar hora" data-en="Book a time">Marcar hora</span></a>
       </div>
       <div class="fcol"><h4 data-pt="Contacto" data-en="Contact">Contacto</h4>
-        <a href="tel:+351913953582">+351 913 953 582</a>
+        <a href="tel:+351913953582" target="_blank" rel="noopener">+351 913 953 582</a>
         <a href="https://wa.me/351913953582" target="_blank" rel="noopener" data-pt="Falar no WhatsApp" data-en="Chat on WhatsApp">Falar no WhatsApp</a>
         <a href="https://www.instagram.com/larissabeauty.pt/" target="_blank" rel="noopener">@larissabeauty.pt</a>
-        <a href="https://larissabeauty.pt">larissabeauty.pt</a></div>
+        <a href="https://larissabeauty.pt" target="_blank" rel="noopener">larissabeauty.pt</a></div>
     </div>
     <div class="fmob">
-      <a class="fmi" href="tel:+351913953582" aria-label="Ligar">
+      <a class="fmi" href="tel:+351913953582" aria-label="Ligar" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.5 3.8-2 1.3a12 12 0 0 0 5.3 5.3l1.3-2 3.8 1.5v3a1.6 1.6 0 0 1-1.8 1.6A16.5 16.5 0 0 1 5 5.3 1.6 1.6 0 0 1 6.6 3.5Z"/></svg></a>
-      <a class="fmi" href="https://wa.me/351913953582" aria-label="WhatsApp">
+      <a class="fmi" href="https://wa.me/351913953582" aria-label="WhatsApp" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.6Z"/><path d="M8.9 9.1c.3-.7.6-.7.9-.7h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.5c.3.1.5.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.3.4.4a2 2 0 0 1-1.3 1.6c-.5.2-1.3.3-3.2-.5a9.5 9.5 0 0 1-4.3-4.1c-.6-1.1-.5-2.1-.2-2.9Z" fill="currentColor" stroke="none"/></svg></a>
-      <a class="fmi" href="https://www.instagram.com/larissabeauty.pt/" aria-label="Instagram">
+      <a class="fmi" href="https://www.instagram.com/larissabeauty.pt/" aria-label="Instagram" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
       <a class="fmnum" href="tel:+351913953582">+351&nbsp;913&nbsp;953&nbsp;582</a>
+    </div>
+    <div class="fmloc">
+      <div>
+        <h5>Amadora</h5>
+        <a href="https://www.google.com/maps/place/LVS+Clinic/@38.7828471,-9.2332189,17z/data=!3m1!4b1!4m6!3m5!1s0x2ed53e2a9f8dc5eb:0xb0ebd2f115cd677e!8m2!3d38.7828471!4d-9.2332189!16s%2Fg%2F11y8sql300" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Directions">Como chegar</span></a>
+        <a href="https://sheerme.com/h/larissa-beauty-estetica-spa-amadora-62021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg><span data-pt="Marcar hora" data-en="Book a time">Marcar hora</span></a>
+      </div>
+      <div>
+        <h5>S. Domingos de Rana</h5>
+        <a href="https://www.google.com/maps/place/Larissa+Mota+Touch/@38.717311,-9.3340921,17z/data=!3m1!4b1!4m6!3m5!1s0xd1ecf95b1e044ad:0xfd57bc3d2d0fb7ae!8m2!3d38.7173068!4d-9.3315172!16s%2Fg%2F11y0cfrhds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-pt="Como chegar" data-en="Directions">Como chegar</span></a>
+        <a href="https://sheerme.com/h/larissa-beauty-estetica-spa-sao-domingos-de-rana-62023" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg><span data-pt="Marcar hora" data-en="Book a time">Marcar hora</span></a>
+      </div>
     </div>
     <div class="ffim">
       <span>© 2026 Larissa Souza Estética &amp; Spa</span>
@@ -851,7 +878,7 @@ footer .w{position:relative;z-index:2}
   </div>
 </footer>
 
-<a class="flut" href="https://wa.me/351913953582" aria-label="WhatsApp">
+<a class="flut" href="https://wa.me/351913953582" aria-label="WhatsApp" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.6Z"/><path d="M8.9 9.1c.3-.7.6-.7.9-.7h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.5c.3.1.5.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.3.4.4a2 2 0 0 1-1.3 1.6c-.5.2-1.3.3-3.2-.5a9.5 9.5 0 0 1-4.3-4.1c-.6-1.1-.5-2.1-.2-2.9Z" fill="currentColor" stroke="none"/></svg></a>
 
 <script>
@@ -921,16 +948,28 @@ footer .w{position:relative;z-index:2}
     f.addEventListener('mouseleave',function(){ if(!v) return; f.classList.remove('toca'); v.pause(); });
     if(link){ f.style.cursor='pointer'; f.addEventListener('click',function(){ open(link,'_blank'); }); }
   });
-  if('IntersectionObserver' in window){
+  // no telemóvel rodam todos ao chegar à secção; no computador só ao passar o rato ou clicar
+  if(innerWidth<=920 && 'IntersectionObserver' in window){
     var iov=new IntersectionObserver(function(ents){
       ents.forEach(function(en){
-        var v=en.target.querySelector('video'); if(!v) return;
-        if(en.isIntersecting){ en.target.classList.add('toca'); v.play().catch(function(){}); }
-        else { en.target.classList.remove('toca'); v.pause(); }
+        if(!en.isIntersecting) return;
+        document.querySelectorAll('.rl figure').forEach(function(f){
+          var v=f.querySelector('video'); if(!v) return;
+          f.classList.add('toca'); v.play().catch(function(){});
+        });
+        iov.disconnect();
       });
-    },{threshold:.55});
-    document.querySelectorAll('.rl figure').forEach(function(f){ if(f.querySelector('video')) iov.observe(f); });
+    },{threshold:.25});
+    var sec=document.querySelector('.rl'); if(sec) iov.observe(sec);
   }
+  document.querySelectorAll('.rl figure').forEach(function(f){
+    var v=f.querySelector('video'); if(!v) return;
+    f.addEventListener('click',function(){
+      if(f.classList.contains('toca')){ f.classList.remove('toca'); v.pause(); }
+      else { f.classList.add('toca'); v.play().catch(function(){}); }
+    });
+    f.style.cursor='pointer';
+  });
 
   // cabeçalho encolhe
   var nav=document.querySelector('.nav');
@@ -989,6 +1028,8 @@ footer .w{position:relative;z-index:2}
     m.style.background='var(--card)'; m.style.border='1px solid var(--lc)';
     m.style.borderRadius='22px'; m.style.padding='16px 22px';
     m.style.boxShadow='0 14px 34px rgba(59,47,42,.16)';
+    var lang=document.querySelector('.navdir .lang');
+    if(lang && !m.contains(lang)) m.appendChild(lang);
   });
 })();
 </script>
